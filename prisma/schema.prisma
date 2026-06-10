@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id               String   @id @default(uuid())
+  studentNo        String   @unique                  // 대학 부여 학번
+  nameEn           String                            // 여권 영문 성명
+  nationality      String                            // 국적 (ISO 코드 또는 국가명)
+  department       String                            // 전공 학과
+  grade            Int                               // 학년 (1 - 4 학년)
+  status           String                            // 등록 여부 (ATTENDING, LEAVE, EXPELLED, GRADUATED, ADMISSION)
+  address          String                            // 국내 거주지 주소
+  phone            String?                           // 연락처
+  
+  // 이탈율 방지 및 행정 편의성 핵심 지표
+  attendanceRate   Float    @default(100.0)          // 출석률 (80% 미만 시 리스크 경고)
+  isAdvised        Boolean  @default(false)          // 당해 학기 지도교수 면담 완료 여부
+  statusChangedAt  DateTime @default(now())          // 학적 상태 변경일 (출입국 신고 15일 이내 추적용)
+  
+  createdAt        DateTime @default(now())
+  visas            Visa[]
+}
+
+model Visa {
+  id                  String   @id @default(uuid())
+  studentId           String
+  student             Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  visaType            String   // 체류 자격 코드 (D-2-1, D-4-1 등)
+  alienRegistrationNo String   @unique                  // 외국인등록번호 (정밀 유니크 세팅)
+  issueDate           DateTime                          // 비자 발급일
+  expiryDate          DateTime                          // 비자 만료일 (Smart Alert Engine 추적 타깃)
+}

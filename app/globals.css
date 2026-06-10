@@ -1,0 +1,61 @@
+:root {
+  /* Anti-Gravity Dark Mode Base Palette */
+  --bg-core: #090d16;
+  --panel-glass: rgba(11, 17, 32, 0.85); /* 묵직한 유리 질감 */
+  --border-premium: rgba(255, 255, 255, 0.07);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  /* Metric Status Concept Color */
+  --status-safe: #10b981;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --status-info: #38bdf8; /* 포인트 컬러로 활용 */
+  --point-color: #38bdf8;
+  
+  /* Glassmorphic Shadow Effect */
+  --glow-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --blur-effect: blur(20px); /* 강한 블러 효과로 스크롤 시 가독성 확보 */
+
+  /* Spacing and layout */
+  --sidebar-width: 280px;
+  --header-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-core);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
