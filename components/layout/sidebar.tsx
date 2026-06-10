@@ -6,9 +6,9 @@ import { SquaresFour, Users, IdentificationCard, ShieldCheck } from '@phosphor-i
 import styles from './sidebar.module.css';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Overview', icon: SquaresFour },
-  { href: '/students', label: 'Student Hub', icon: Users },
-  { href: '/visas', label: 'Visa Status', icon: IdentificationCard },
+  { href: '/', label: '대시보드 개요', icon: SquaresFour },
+  { href: '/students', label: '학생 관리 대장', icon: Users },
+  { href: '/visas', label: '비자/체류 자격 관리', icon: IdentificationCard },
 ];
 
 export default function Sidebar() {
@@ -37,7 +37,7 @@ export default function Sidebar() {
         })}
       </nav>
       <div className={styles.footer}>
-        <p>GSMS Admin Portal</p>
+        <p>글로벌 유학생 관리 포털</p>
         <p style={{ opacity: 0.5, marginTop: '4px' }}>v0.1.0-demo</p>
       </div>
     </aside>
